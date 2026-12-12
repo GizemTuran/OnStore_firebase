@@ -41,8 +41,8 @@ InputDecorationTheme inputDecorationTheme() {
 
 TextTheme textTheme() {
   return TextTheme(
-    bodyText1: TextStyle(color: kTextColor),
-    bodyText2: TextStyle(color: kTextColor),
+    bodyLarge: TextStyle(color: kTextColor),
+    bodyMedium: TextStyle(color: kTextColor),
   );
 }
 
@@ -56,8 +56,5 @@ AppBarTheme appBarTheme() {
     iconTheme: IconThemeData(color: Colors.black),
     toolbarTextStyle: TextStyle(color: Color(0XFF8B8B8B), fontSize: 18),
     titleTextStyle: TextStyle(color: Color(0XFF8B8B8B), fontSize: 18),
-    textTheme: TextTheme(
-      headline6: TextStyle(color: Color(0XFF8B8B8B), fontSize: 18),
-    ),
   );
 }

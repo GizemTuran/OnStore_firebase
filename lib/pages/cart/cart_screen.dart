@@ -43,7 +43,7 @@ class _CartScreenState extends State<CartScreen> {
             Consumer<CartModel>(builder: (context, cart, child) {
               return Text(
                 "${cart.items.length} items",
-                style: Theme.of(context).textTheme.caption,
+                style: Theme.of(context).textTheme.bodySmall,
               );
             }),
           ],
