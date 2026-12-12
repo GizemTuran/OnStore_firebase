@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:onstore/size_config.dart';
 import '../../../constants.dart';
-import '../../../shared/components/social_card.dart';
+import '../../../shared/components/google_button.dart';
 import 'sign_up_form.dart';
 
 class Body extends StatelessWidget {
@@ -21,29 +21,13 @@ class Body extends StatelessWidget {
                 style: headingStyle,
               ),
               const Text(
-                "Complete your details or continue \nwith social media",
+                "Complete your details or continue \nwith Google",
                 textAlign: TextAlign.center,
               ),
               SizedBox(height: SizeConfig.screenHeight * 0.07),
               SignUpForm(),
               SizedBox(height: SizeConfig.screenHeight * 0.07),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  SocalCard(
-                    icon: "assets/icons/google-icon.svg",
-                    press: () {},
-                  ),
-                  SocalCard(
-                    icon: "assets/icons/facebook-2.svg",
-                    press: () {},
-                  ),
-                  SocalCard(
-                    icon: "assets/icons/twitter.svg",
-                    press: () {},
-                  ),
-                ],
-              ),
+              const GoogleButton(),
               SizedBox(height: getProportionateScreenHeight(20)),
               const Text(
                 "By continuing your confirm that you agree \nwith our Term and Condition",

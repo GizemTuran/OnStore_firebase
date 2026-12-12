@@ -12,7 +12,7 @@ Flutter ve Firebase ile yazılmış bir alışveriş uygulaması demosu: e-posta
 
 ## Özellikler
 
-- E-posta ve parola ile kayıt, giriş ve çıkış (Firebase Authentication)
+- E-posta/parola veya Google hesabı ile giriş (Firebase Authentication)
 - Ana sayfada kısayollar, kategori kartları ve popüler ürünler
 - Üç seviyeye kadar kategori gezinmesi (ör. Fashion → Men → Shirts)
 - Ürün adına göre arama
@@ -61,9 +61,15 @@ flutterfire configure
 
 Ardından Firebase konsolunda şunları yapın:
 
-1. **Authentication** altında *Email/Password* yöntemini açın.
+1. **Authentication** altında *Email/Password* ve *Google* yöntemlerini açın.
 2. **Cloud Firestore** veritabanı oluşturup `products` koleksiyonunu doldurun.
 3. **Realtime Database** oluşturup `popular_products/data` altına popüler ürünleri ekleyin.
+
+Google ile giriş için ayrıca Android uygulamasının SHA-1 parmak izini **Project settings** altına ekleyin, sonra `google-services.json` dosyasını yeniden indirip `android/app/` içine koyun. Debug anahtarının parmak izi:
+
+```bash
+keytool -list -v -keystore ~/.android/debug.keystore -alias androiddebugkey -storepass android
+```
 
 Ürünler giriş yapmış kullanıcılar tarafından okunur, uygulamadan yazılmaz.
 
@@ -165,7 +171,7 @@ test/              Widget ve model testleri
 
 ## Bilinen eksikler
 
-- **Checkout**, kupon kodu, şifre sıfırlama ve sosyal giriş butonları henüz işlevsiz.
+- **Checkout**, kupon kodu ve şifre sıfırlama henüz işlevsiz.
 - **Daily Gift** yalnızca "coming soon" mesajı gösterir.
 - Sepet bellekte tutulur: uygulama kapanınca silinir, çıkış yapınca temizlenmez.
 - Seçilen renk sepete aktarılmaz.
