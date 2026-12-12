@@ -1,21 +1,7 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_database/firebase_database.dart';
-import 'package:firebase_storage/firebase_storage.dart';
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
 import 'package:onstore/models/Product.dart';
-
-Future<Image> getImage(BuildContext context, String imageName) async {
-  final url = await FireStorageService.loadImage(context, imageName);
-  return Image.network(url.toString(), fit: BoxFit.scaleDown);
-}
-
-class FireStorageService extends ChangeNotifier {
-  FireStorageService();
-  static Future<dynamic> loadImage(BuildContext context, String Image) async {
-    return await FirebaseStorage.instance.ref().child(Image).getDownloadURL();
-  }
-}
 
 class FirebaseService {
   static Future<Map<String, int>> getCategories() async {
