@@ -92,7 +92,7 @@ class _ForgotPassFormState extends State<ForgotPassForm> {
               // If  you are using latest version of flutter then lable text and hint text shown like this
               // if you r using flutter less then 1.20.* then maybe this is not working properly
               floatingLabelBehavior: FloatingLabelBehavior.always,
-              suffixIcon: CustomSurffixicon(svgIcon: "assets/icons/Mail.svg"),
+              suffixIcon: CustomSurffixicon(icon: Icons.mail_outline_rounded),
             ),
           ),
           SizedBox(height: getProportionateScreenHeight(30)),

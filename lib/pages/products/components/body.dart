@@ -1,120 +1,86 @@
 import 'package:flutter/material.dart';
-import 'package:onstore/constants.dart';
 import 'package:onstore/core/services/firebase_service.dart';
 import 'package:onstore/core/utils/string_process.dart';
 import 'package:onstore/models/Product.dart';
 import 'package:onstore/models/ProductFilter.dart';
-import 'package:onstore/pages/details/details_screen.dart';
 import 'package:onstore/pages/home/components/home_header.dart';
 import 'package:onstore/size_config.dart';
 import 'package:provider/provider.dart';
 
 import 'categories.dart';
-import 'item_card.dart';
+import 'product_grid.dart';
 
 class Body extends StatefulWidget {
+  const Body({Key? key, this.initialPath = const []}) : super(key: key);
+
+  final List<String> initialPath;
+
   @override
   State<Body> createState() => _BodyState();
 }
 
 class _BodyState extends State<Body> {
-  late ProductFilterProvider catsProvider;
+  late Future<List<Product>> _products;
+
   @override
   void initState() {
-    catsProvider = context.read<ProductFilterProvider>();
-    catsProvider.category = "";
+    super.initState();
+    context.read<ProductFilterProvider>().open(widget.initialPath);
+    _load();
   }
 
-  void setCategory(String cat) {
-    catsProvider.setCategory(cat);
-
-    setState(() {});
+  void _load() {
+    _products = FirebaseService.getProductFirestore(
+        context.read<ProductFilterProvider>().filter);
   }
 
   @override
   Widget build(BuildContext context) {
-    catsProvider = context.read<ProductFilterProvider>();
-    return SafeArea(
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: <Widget>[
-          SizedBox(
-            height: getProportionateScreenWidth(20),
-          ),
-          HomeHeader(),
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: kDefaultPaddin),
-            child: Row(
-              children: [
-                IconButton(
-                    onPressed: () => Navigator.pop(context),
-                    icon: Icon(Icons.arrow_back_ios_new_outlined)),
-                Text(
-                    catsProvider.category == ""
-                        ? "Categories"
-                        : catsProvider.category.capitalize(),
-                    style: Theme.of(context).textTheme.headlineSmall),
-              ],
-            ),
-          ),
-          Categories(
-            categories: catsProvider.getCategories(),
-            press: setCategory,
-          ),
-          Expanded(
-            child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: kDefaultPaddin),
-              child: FutureBuilder(
-                  future:
-                      FirebaseService.getProductFirestore(catsProvider.filter),
-                  builder: (context, snapshot) {
-                    if (snapshot.connectionState == ConnectionState.done &&
-                        snapshot.hasData) {
-                      final products = snapshot.data as List<Product>;
+    final filter = context.watch<ProductFilterProvider>();
 
-                      return GridView.builder(
-                          itemCount: products.length,
-                          gridDelegate:
-                              const SliverGridDelegateWithFixedCrossAxisCount(
-                            crossAxisCount: 2,
-                            mainAxisSpacing: kDefaultPaddin,
-                            crossAxisSpacing: kDefaultPaddin,
-                            childAspectRatio: 0.75,
-                          ),
-                          itemBuilder: (context, index) => ItemCard(
-                                product: products[index],
-                                press: () => Navigator.pushNamed(
-                                    context, DetailsScreen.routeName,
-                                    arguments: ProductDetailsArguments(
-                                        product: products[index])),
-                              ));
-                    }
-                    if (snapshot.connectionState == ConnectionState.waiting) {
-                      return Center(
-                        child: Container(
-                          width: 30,
-                          height: 30,
-                          child: CircularProgressIndicator(
-                            color: kPrimaryColor.withOpacity(1),
-                          ),
-                        ),
-                      );
-                    } else {
-                      return Center(
-                        child: Container(
-                          width: 30,
-                          height: 30,
-                          child: CircularProgressIndicator(
-                            color: kPrimaryColor.withOpacity(1),
-                          ),
-                        ),
-                      );
-                    }
-                    return SizedBox();
-                  }),
+    void back() {
+      filter.back();
+      setState(_load);
+    }
+
+    return PopScope(
+      canPop: filter.isRoot,
+      onPopInvokedWithResult: (didPop, _) {
+        if (!didPop) back();
+      },
+      child: SafeArea(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: <Widget>[
+            SizedBox(height: getProportionateScreenWidth(20)),
+            const HomeHeader(),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(8, 8, 20, 0),
+              child: Row(
+                children: [
+                  IconButton(
+                      onPressed: () =>
+                          filter.isRoot ? Navigator.pop(context) : back(),
+                      icon: const Icon(Icons.arrow_back_rounded)),
+                  Text(
+                      filter.title.isEmpty
+                          ? "Categories"
+                          : filter.title.capitalize(),
+                      style: Theme.of(context).textTheme.headlineSmall),
+                ],
+              ),
             ),
-          ),
-        ],
+            Categories(
+              categories: filter.options,
+              selected: filter.selected,
+              onSelected: (name) {
+                filter.select(name);
+                setState(_load);
+              },
+            ),
+            Expanded(child: ProductGrid(future: _products)),
+          ],
+        ),
       ),
     );
   }

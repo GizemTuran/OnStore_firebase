@@ -16,17 +16,21 @@ class DefaultButton extends StatelessWidget {
     return SizedBox(
       width: double.infinity,
       height: getProportionateScreenHeight(56),
-      child: TextButton(
+      child: FilledButton(
           onPressed: press as void Function()?,
-          style: TextButton.styleFrom(
+          style: FilledButton.styleFrom(
               foregroundColor: Colors.white,
               backgroundColor: kPrimaryColor,
+              elevation: 3,
+              shadowColor: kPrimaryColor.withValues(alpha: 0.5),
               shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(20),
+                borderRadius: BorderRadius.circular(16),
               )),
           child: Text(
             text,
-            style: TextStyle(fontSize: getProportionateScreenWidth(18)),
+            style: TextStyle(
+                fontSize: getProportionateScreenWidth(18),
+                fontWeight: FontWeight.w700),
           )),
     );
   }

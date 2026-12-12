@@ -47,9 +47,9 @@ class _ColorDotsState extends State<ColorDots> {
             ),
           ),
           Spacer(),
-          TextButton(
-            style: TextButton.styleFrom(
-                backgroundColor: Colors.white, shape: CircleBorder()),
+          IconButton.filledTonal(
+            style: IconButton.styleFrom(
+                backgroundColor: Colors.white, foregroundColor: Colors.black),
             onPressed: () {
               if (amount > 1) {
                 setState(() {
@@ -58,10 +58,7 @@ class _ColorDotsState extends State<ColorDots> {
                 });
               }
             },
-            child: const Icon(
-              Icons.remove,
-              color: Colors.black,
-            ),
+            icon: const Icon(Icons.remove_rounded),
           ),
           Container(
               width: getProportionateScreenWidth(25),
@@ -76,19 +73,16 @@ class _ColorDotsState extends State<ColorDots> {
                     fontWeight: FontWeight.w600,
                     fontSize: 18),
               )),
-          TextButton(
-            style: TextButton.styleFrom(
-                backgroundColor: Colors.white, shape: CircleBorder()),
+          IconButton.filled(
+            style: IconButton.styleFrom(
+                backgroundColor: kPrimaryColor, foregroundColor: Colors.white),
             onPressed: () {
               setState(() {
                 amount++;
                 widget.amountPress(1);
               });
             },
-            child: const Icon(
-              Icons.add,
-              color: Colors.black,
-            ),
+            icon: const Icon(Icons.add_rounded),
           ),
         ],
       ),

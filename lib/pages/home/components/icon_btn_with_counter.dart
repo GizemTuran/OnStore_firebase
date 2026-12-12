@@ -1,35 +1,33 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/svg.dart';
 import 'package:onstore/constants.dart';
 import 'package:onstore/size_config.dart';
 
 class IconBtnWithCounter extends StatelessWidget {
   const IconBtnWithCounter({
     Key? key,
-    required this.svgSrc,
+    required this.icon,
     required this.numOfItems,
     required this.press,
   }) : super(key: key);
-  final String svgSrc;
+  final IconData icon;
   final int numOfItems;
   final GestureTapCallback press;
   @override
   Widget build(BuildContext context) {
-    return InkWell(
+    return InkResponse(
       onTap: press,
-      borderRadius: BorderRadius.circular(50),
+      radius: 28,
       child: Stack(
         clipBehavior: Clip.none,
         children: [
           Container(
-            padding: EdgeInsets.all(getProportionateScreenWidth(10)),
             height: getProportionateScreenHeight(46),
             width: getProportionateScreenWidth(46),
             decoration: BoxDecoration(
-              color: kSecondaryColor.withOpacity(0.1),
-              shape: BoxShape.circle,
+              color: const Color(0xFFF5F6F9),
+              borderRadius: BorderRadius.circular(16),
             ),
-            child: SvgPicture.asset(svgSrc),
+            child: Icon(icon, size: 24, color: const Color(0xFF3D3D46)),
           ),
           if (numOfItems > 0)
             Positioned(

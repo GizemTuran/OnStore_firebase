@@ -31,18 +31,17 @@ class ItemCard extends StatelessWidget {
                 color: Color.fromARGB(29, 153, 150, 150),
                 borderRadius: BorderRadius.circular(16),
               ),
-              child: Hero(
-                tag: "${product.id}",
-                child: ProductImage((product.images?.isEmpty ?? true) ? null : product.images!.first),
-              ),
+              child: ProductImage((product.images?.isEmpty ?? true) ? null : product.images!.first),
             ),
           ),
           Padding(
             padding: const EdgeInsets.symmetric(vertical: kDefaultPaddin / 4),
             child: Container(
-              height: 35,
+              height: 40,
               child: Text(
                 "${product.title}",
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
                 style: TextStyle(color: kTextLightColor),
               ),
             ),

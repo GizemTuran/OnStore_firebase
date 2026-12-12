@@ -1,77 +1,48 @@
 import 'package:flutter/material.dart';
-import 'package:onstore/core/services/firebase_service.dart';
 import 'package:onstore/core/utils/string_process.dart';
-import 'package:onstore/models/ProductFilter.dart';
-import 'package:provider/provider.dart';
 
 import '../../../constants.dart';
 
-// We need satefull widget for our categories
-
-class Categories extends StatefulWidget {
-  Categories({
+/// Yatay kategori sekmeleri. Yükseklik içeriğe göre belirlenir.
+class Categories extends StatelessWidget {
+  const Categories({
     Key? key,
-    this.categories,
-    required this.press,
+    required this.categories,
+    required this.selected,
+    required this.onSelected,
   }) : super(key: key);
-  List<String>? categories;
-  Function press;
+
+  final List<String> categories;
+  final String? selected;
+  final ValueChanged<String> onSelected;
 
   @override
-  _CategoriesState createState() => _CategoriesState();
-}
-
-class _CategoriesState extends State<Categories> {
-  List<String> categories = [];
-  @override
-
-  // By default our first item will be selected
-  int selectedIndex = 0;
-  @override
-  build(BuildContext context) {
-    //print("categories: ${widget.category}");
-    categories = widget.categories!;
-
-    return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 7),
-      child: SizedBox(
-          height: 25,
-          child: ListView.builder(
-            scrollDirection: Axis.horizontal,
-            itemCount: categories.length,
-            itemBuilder: (context, index) => buildCategory(index),
-          )),
-    );
-  }
-
-  Widget buildCategory(int index) {
-    return GestureDetector(
-      onTap: () {
-        setState(() {
-          selectedIndex = index;
-          widget.press(categories[index]);
-        });
-      },
-      child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: kDefaultPaddin),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: <Widget>[
-            Text(
-              categories[index].capitalize(),
-              style: TextStyle(
-                fontWeight: FontWeight.bold,
-                color: selectedIndex == index ? kTextColor : kTextLightColor,
+  Widget build(BuildContext context) {
+    return SingleChildScrollView(
+      scrollDirection: Axis.horizontal,
+      padding: const EdgeInsets.symmetric(
+          horizontal: kDefaultPaddin, vertical: 8),
+      child: Row(
+        children: [
+          for (final category in categories)
+            Padding(
+              padding: const EdgeInsets.only(right: 8),
+              child: ChoiceChip(
+                label: Text(category.capitalize()),
+                selected: category == selected,
+                onSelected: (_) => onSelected(category),
+                showCheckmark: false,
+                selectedColor: kPrimaryColor,
+                backgroundColor: const Color(0xFFF5F6F9),
+                side: BorderSide.none,
+                shape: const StadiumBorder(),
+                labelStyle: TextStyle(
+                  fontWeight: FontWeight.bold,
+                  color: category == selected ? Colors.white : kTextColor,
+                ),
               ),
             ),
-            Container(
-              margin: EdgeInsets.only(top: kDefaultPaddin / 4), //top padding 5
-              height: 2,
-              width: 30,
-              color: selectedIndex == index ? Colors.black : Colors.transparent,
-            )
-          ],
-        ),
+        ],
       ),
     );
   }

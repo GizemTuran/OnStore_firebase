@@ -14,17 +14,18 @@ class SocalCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return GestureDetector(
-      onTap: press as void Function()?,
-      child: Container(
-        margin:
-            EdgeInsets.symmetric(horizontal: getProportionateScreenWidth(10)),
-        padding: EdgeInsets.all(getProportionateScreenWidth(12)),
-        height: getProportionateScreenHeight(40),
-        width: getProportionateScreenWidth(40),
-        decoration: BoxDecoration(
-          color: Color(0xFFF5F6F9),
-          shape: BoxShape.circle,
+    return Padding(
+      padding:
+          EdgeInsets.symmetric(horizontal: getProportionateScreenWidth(8)),
+      child: OutlinedButton(
+        onPressed: press as void Function()?,
+        style: OutlinedButton.styleFrom(
+          fixedSize: const Size(56, 48),
+          minimumSize: const Size(56, 48),
+          padding: const EdgeInsets.all(13),
+          side: const BorderSide(color: Color(0xFFE6E8EE)),
+          shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(16)),
         ),
         child: SvgPicture.asset(icon),
       ),

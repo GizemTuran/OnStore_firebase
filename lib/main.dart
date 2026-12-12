@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:onstore/firebase_options.dart';
 import 'package:onstore/core/services/authenticationProvider.dart';
 import 'package:onstore/models/Cart.dart';
+import 'package:onstore/models/Favorites.dart';
 import 'package:onstore/models/ProductFilter.dart';
 import 'package:onstore/pages/loading/loading_screen.dart';
 import 'package:onstore/routes.dart';
@@ -30,7 +31,8 @@ class MyApp extends StatelessWidget {
             initialData: null,
           ),
           ChangeNotifierProvider(create: (context) => ProductFilterProvider()),
-          ChangeNotifierProvider(create: (context) => CartModel())
+          ChangeNotifierProvider(create: (context) => CartModel()),
+          ChangeNotifierProvider(create: (context) => FavoritesModel())
         ],
         child: MaterialApp(
             debugShowCheckedModeBanner: false,

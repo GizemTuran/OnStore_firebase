@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:onstore/constants.dart';
 import 'package:onstore/models/Cart.dart';
 import 'package:onstore/pages/cart/components/cart_item_card.dart';
+import 'package:onstore/pages/cart/components/empty_cart.dart';
 import 'package:onstore/size_config.dart';
 import 'package:provider/provider.dart';
 
@@ -17,13 +17,9 @@ class Body extends StatefulWidget {
 class _BodyState extends State<Body> {
   @override
   Widget build(BuildContext context) {
-    final cartItems = CartModel();
+    final cartItems = context.watch<CartModel>();
     return cartItems.items.length == 0
-        ? Container(
-            width: 300,
-            height: 300,
-            child: Text("EMPTYYYY!"),
-          )
+        ? const EmptyCart()
         : ListView.builder(
             padding: EdgeInsets.symmetric(
                 horizontal: getProportionateScreenWidth(20)),
@@ -43,7 +39,8 @@ class _BodyState extends State<Body> {
                             child: Row(
                               children: [
                                 const Spacer(),
-                                SvgPicture.asset("assets/icons/Trash.svg")
+                                const Icon(Icons.delete_outline_rounded,
+                                    color: Color(0xFFFF4848))
                               ],
                             ),
                           ),

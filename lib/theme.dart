@@ -9,6 +9,10 @@ ThemeData theme() {
     scaffoldBackgroundColor: Colors.white,
     fontFamily: "Muli",
     appBarTheme: appBarTheme(),
+    actionIconTheme: ActionIconThemeData(
+      backButtonIconBuilder: (context) =>
+          const Icon(Icons.arrow_back_rounded),
+    ),
     textTheme: textTheme(),
     visualDensity: VisualDensity.adaptivePlatformDensity,
     primarySwatch: Colors.grey,

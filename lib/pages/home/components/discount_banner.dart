@@ -21,11 +21,11 @@ class DiscountBanner extends StatelessWidget {
         borderRadius: BorderRadius.circular(20),
       ),
       child: Text.rich(TextSpan(
-          text: "A Summer Suprise\n",
+          text: "A Summer Surprise\n",
           style: TextStyle(color: Colors.white),
           children: [
             TextSpan(
-                text: "Cashback %20",
+                text: "20% Cashback",
                 style: TextStyle(
                   fontSize: 24,
                   fontWeight: FontWeight.bold,
