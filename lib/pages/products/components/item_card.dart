@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:onstore/core/services/firebase_service.dart';
+import 'package:onstore/shared/components/product_image.dart';
 import 'package:onstore/models/Product.dart';
 
 import '../../../constants.dart';
@@ -33,24 +33,7 @@ class ItemCard extends StatelessWidget {
               ),
               child: Hero(
                 tag: "${product.id}",
-                child: FutureBuilder(
-                  future: getImage(context, product.images![0]),
-                  builder: (context, snapshot) {
-                    if (snapshot.connectionState == ConnectionState.done) {
-                      return (snapshot.data as Image);
-                    }
-                    if (snapshot.connectionState == ConnectionState.waiting) {
-                      return Container(
-                        width: MediaQuery.of(context).size.width / 1.2,
-                        height: MediaQuery.of(context).size.width / 1.2,
-                        child: CircularProgressIndicator(
-                          color: kPrimaryColor.withOpacity(0.5),
-                        ),
-                      );
-                    }
-                    return Container();
-                  },
-                ),
+                child: ProductImage((product.images?.isEmpty ?? true) ? null : product.images!.first),
               ),
             ),
           ),
