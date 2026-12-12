@@ -8,14 +8,14 @@
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:1020281584005:android:8f542b453ca5b0ea48ecec",
+        "mobilesdk_app_id": "1:1020281584005:android:2edb99c9dfa77a7648ecec",
         "android_client_info": {
           "package_name": "com.company.onstore"
         }
       },
       "oauth_client": [
         {
-          "client_id": "1020281584005-cesopicbkljinuahaars42ljtq01ce60.apps.googleusercontent.com",
+          "client_id": "1020281584005-g9psttrl2iefd81m6lb6ol0adu1os5dp.apps.googleusercontent.com",
           "client_type": 3
         }
       ],
@@ -28,7 +28,7 @@
         "appinvite_service": {
           "other_platform_oauth_client": [
             {
-              "client_id": "1020281584005-cesopicbkljinuahaars42ljtq01ce60.apps.googleusercontent.com",
+              "client_id": "1020281584005-g9psttrl2iefd81m6lb6ol0adu1os5dp.apps.googleusercontent.com",
               "client_type": 3
             }
           ]

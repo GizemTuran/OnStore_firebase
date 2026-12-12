@@ -1,4 +1,4 @@
-package com.example.onstore
+package com.company.onstore
 
 import io.flutter.embedding.android.FlutterActivity
 
