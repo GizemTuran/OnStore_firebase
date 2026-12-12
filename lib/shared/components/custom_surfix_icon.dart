@@ -1,14 +1,13 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/svg.dart';
 import 'package:onstore/size_config.dart';
 
 class CustomSurffixicon extends StatelessWidget {
   const CustomSurffixicon({
     Key? key,
-    required this.svgIcon,
+    required this.icon,
   }) : super(key: key);
 
-  final String svgIcon;
+  final IconData icon;
 
   @override
   Widget build(BuildContext context) {
@@ -19,10 +18,7 @@ class CustomSurffixicon extends StatelessWidget {
         getProportionateScreenWidth(20),
         getProportionateScreenWidth(20),
       ),
-      child: SvgPicture.asset(
-        svgIcon,
-        height: getProportionateScreenWidth(18),
-      ),
+      child: Icon(icon, size: getProportionateScreenWidth(20)),
     );
   }
 }

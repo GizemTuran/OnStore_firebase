@@ -19,7 +19,6 @@ class _SignUpFormState extends State<SignUpForm> {
   final TextEditingController emailController = TextEditingController();
   final TextEditingController passwordController = TextEditingController();
   final TextEditingController passwordController2 = TextEditingController();
-  String? confirm_password;
   final List<String> errors = [];
 
   void addError({String? error}) {
@@ -58,12 +57,14 @@ class _SignUpFormState extends State<SignUpForm> {
                     .signUp(
                         email: emailController.text.trim(),
                         password: passwordController.text.trim());
+                if (!mounted) return;
                 if (response == "Signed up!") {
                   response = await context
                       .read<AuthenticationProvider>()
                       .signIn(
                           email: emailController.text.trim(),
                           password: passwordController.text.trim());
+                  if (!mounted) return;
                   if (response == "Success" || response == "Signed in!") {
                     Navigator.popAndPushNamed(
                         context, LoginSuccessScreen.routeName);
@@ -83,23 +84,48 @@ class _SignUpFormState extends State<SignUpForm> {
   }
 
   TextFormField buildPasswordFormField() {
-    return buildConfPasswordFormField(passwordController);
+    return TextFormField(
+      obscureText: true,
+      controller: passwordController,
+      onChanged: (value) {
+        if (value.isNotEmpty) removeError(error: kPassNullError);
+        if (value.length >= 8) removeError(error: kShortPassError);
+        if (value == passwordController2.text) {
+          removeError(error: kMatchPassError);
+        }
+      },
+      validator: (value) {
+        if (value == null || value.isEmpty) {
+          addError(error: kPassNullError);
+          return "";
+        } else if (value.length < 8) {
+          addError(error: kShortPassError);
+          return "";
+        }
+        return null;
+      },
+      decoration: const InputDecoration(
+        labelText: "Password",
+        hintText: "Enter your password",
+        floatingLabelBehavior: FloatingLabelBehavior.always,
+        suffixIcon: CustomSurffixicon(icon: Icons.lock_outline_rounded),
+      ),
+    );
   }
 
   TextFormField buildConfPasswordFormField(TextEditingController passwordCont) {
     return TextFormField(
       obscureText: true,
       controller: passwordCont,
-      onSaved: (newValue) => confirm_password = passwordCont.text,
       onChanged: (value) {
-        if (passwordCont.text == confirm_password) {
+        if (value == passwordController.text) {
           removeError(error: kMatchPassError);
         }
       },
       validator: (value) {
-        if (value!.isEmpty) {
+        if (value == null || value.isEmpty) {
           return "";
-        } else if (passwordCont.text != value) {
+        } else if (passwordController.text != value) {
           addError(error: kMatchPassError);
           return "";
         }
@@ -109,7 +135,7 @@ class _SignUpFormState extends State<SignUpForm> {
         labelText: "Confirm Password",
         hintText: "Re-enter your password",
         floatingLabelBehavior: FloatingLabelBehavior.always,
-        suffixIcon: CustomSurffixicon(svgIcon: "assets/icons/Lock.svg"),
+        suffixIcon: CustomSurffixicon(icon: Icons.lock_outline_rounded),
       ),
     );
   }
@@ -143,7 +169,7 @@ class _SignUpFormState extends State<SignUpForm> {
         // If  you are using latest version of flutter then lable text and hint text shown like this
         // if you r using flutter less then 1.20.* then maybe this is not working properly
         floatingLabelBehavior: FloatingLabelBehavior.always,
-        suffixIcon: CustomSurffixicon(svgIcon: "assets/icons/Mail.svg"),
+        suffixIcon: CustomSurffixicon(icon: Icons.mail_outline_rounded),
       ),
     );
   }

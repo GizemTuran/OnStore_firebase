@@ -1,5 +1,4 @@
 import "package:flutter/material.dart";
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:onstore/pages/home/home_page.dart';
 import 'package:onstore/shared/components/rounded_icon_btn.dart';
 
@@ -20,9 +19,9 @@ class CustomAppBar extends StatelessWidget {
           children: [
             TextButton(
               child: Padding(
-                padding: EdgeInsets.only(left: 8.0),
+                padding: EdgeInsets.zero,
                 child: Icon(
-                  Icons.arrow_back_ios,
+                  Icons.arrow_back_rounded,
                   color: Colors.black,
                 ),
               ),
@@ -44,7 +43,8 @@ class CustomAppBar extends StatelessWidget {
                 const SizedBox(
                   width: 5,
                 ),
-                SvgPicture.asset("assets/icons/Star Icon.svg"),
+                const Icon(Icons.star_rounded,
+                    size: 18, color: Color(0xFFFFB400)),
               ]),
             )
           ],

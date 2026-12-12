@@ -1,24 +1,7 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_database/firebase_database.dart';
-import 'package:firebase_storage/firebase_storage.dart';
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
 import 'package:onstore/models/Product.dart';
-
-Future<Image> getImage(BuildContext context, String imageName) async {
-  Image? image;
-  await FireStorageService.loadImage(context, imageName).then((value) {
-    image = Image.network(value.toString(), fit: BoxFit.scaleDown);
-  });
-  return image!;
-}
-
-class FireStorageService extends ChangeNotifier {
-  FireStorageService();
-  static Future<dynamic> loadImage(BuildContext context, String Image) async {
-    return await FirebaseStorage.instance.ref().child(Image).getDownloadURL();
-  }
-}
 
 class FirebaseService {
   static Future<Map<String, int>> getCategories() async {
@@ -39,12 +22,10 @@ class FirebaseService {
     category != ""
         ? req = ref.child(category)
         : req = ref.child('mainCategory');
-    req.once().then((event) {
-      event.snapshot.children.forEach((element) {
-        print(element.key);
-        categories.add(element.key.toString());
-      });
-    });
+    final event = await req.once();
+    for (final element in event.snapshot.children) {
+      categories.add(element.key.toString());
+    }
     return categories;
   }
 
@@ -125,26 +106,16 @@ class FirebaseService {
     return products;
   }
 
-  static List<String> cate = [];
   static Future<List<Product>> getProducts() async {
-    List<Product> products = [];
-    List<String> productpaths = [];
-    List<String> subcat = [];
+    final List<Product> products = [];
     final categories = await getCategories();
-    var response;
-    categories.forEach((key, value) async {
-      response = await getSubCategories(key, value)
-          .then((value) {
-            subcat.addAll(value);
-          })
-          .then((value) => productpaths = subcat)
-          .then((value) => cate = value)
-          .timeout(Duration(seconds: 5));
-    });
-    for (String c in cate) {
-      products.addAll(await getProductbyCat(c));
+    final List<String> paths = [];
+    for (final entry in categories.entries) {
+      paths.addAll(await getSubCategories(entry.key, entry.value));
     }
-
+    for (final path in paths) {
+      products.addAll(await getProductbyCat(path));
+    }
     return products;
   }
 

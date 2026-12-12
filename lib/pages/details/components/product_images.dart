@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:onstore/constants.dart';
-import 'package:onstore/core/services/firebase_service.dart';
+import 'package:onstore/shared/components/product_image.dart';
 import 'package:onstore/models/Product.dart';
 import 'package:onstore/size_config.dart';
 
@@ -26,24 +26,7 @@ class _ProductImagesState extends State<ProductImages> {
           width: getProportionateScreenWidth(238),
           child: AspectRatio(
             aspectRatio: 1,
-            child: FutureBuilder(
-              future: getImage(context, widget.product.images![selectedImage]),
-              builder: (context, snapshot) {
-                if (snapshot.connectionState == ConnectionState.done) {
-                  return (snapshot.data as Image);
-                }
-                if (snapshot.connectionState == ConnectionState.waiting) {
-                  return Container(
-                    width: MediaQuery.of(context).size.width / 1.2,
-                    height: MediaQuery.of(context).size.width / 1.2,
-                    child: CircularProgressIndicator(
-                      color: kPrimaryColor.withOpacity(0.5),
-                    ),
-                  );
-                }
-                return Container();
-              },
-            ),
+            child: ProductImage(widget.product.images![selectedImage]),
           ),
         ),
         Row(
@@ -76,24 +59,7 @@ class _ProductImagesState extends State<ProductImages> {
                 color: selectedImage == index
                     ? kPrimaryColor
                     : Colors.transparent)),
-        child: FutureBuilder(
-          future: getImage(context, widget.product.images![index]),
-          builder: (context, snapshot) {
-            if (snapshot.connectionState == ConnectionState.done) {
-              return (snapshot.data as Image);
-            }
-            if (snapshot.connectionState == ConnectionState.waiting) {
-              return Container(
-                width: MediaQuery.of(context).size.width / 1.2,
-                height: MediaQuery.of(context).size.width / 1.2,
-                child: CircularProgressIndicator(
-                  color: kPrimaryColor.withOpacity(0.5),
-                ),
-              );
-            }
-            return Container();
-          },
-        ),
+        child: ProductImage(widget.product.images![index]),
       ),
     );
   }

@@ -1,5 +1,4 @@
 import "package:flutter/material.dart";
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:onstore/constants.dart';
 import 'package:onstore/models/Cart.dart';
 import 'package:onstore/pages/cart/components/body.dart';
@@ -43,7 +42,7 @@ class _CartScreenState extends State<CartScreen> {
             Consumer<CartModel>(builder: (context, cart, child) {
               return Text(
                 "${cart.items.length} items",
-                style: Theme.of(context).textTheme.caption,
+                style: Theme.of(context).textTheme.bodySmall,
               );
             }),
           ],
@@ -81,13 +80,13 @@ class CheckoutCard extends StatelessWidget {
             Row(
               children: [
                 Container(
-                  padding: EdgeInsets.all(10),
                   height: getProportionateScreenWidth(40),
                   width: getProportionateScreenHeight(40),
                   decoration: BoxDecoration(
                       color: Color(0xFFF5F6F9),
                       borderRadius: BorderRadius.circular(10)),
-                  child: SvgPicture.asset("assets/icons/receipt.svg"),
+                  child: const Icon(Icons.receipt_long_rounded,
+                      size: 20, color: kPrimaryColor),
                 ),
                 Spacer(),
                 const Text("Add Coupon Code"),
@@ -95,8 +94,8 @@ class CheckoutCard extends StatelessWidget {
                   width: 10,
                 ),
                 const Icon(
-                  Icons.arrow_forward_ios,
-                  size: 12,
+                  Icons.chevron_right_rounded,
+                  size: 20,
                   color: kTextColor,
                 )
               ],

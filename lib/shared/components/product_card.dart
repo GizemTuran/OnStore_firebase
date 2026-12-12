@@ -1,10 +1,11 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/svg.dart';
 import 'package:onstore/constants.dart';
-import 'package:onstore/core/services/firebase_service.dart';
+import 'package:onstore/shared/components/product_image.dart';
 import 'package:onstore/models/Product.dart';
 import 'package:onstore/pages/details/details_screen.dart';
 import 'package:onstore/size_config.dart';
+import 'package:onstore/models/Favorites.dart';
+import 'package:provider/provider.dart';
 
 class ProductCard extends StatelessWidget {
   const ProductCard({
@@ -19,6 +20,7 @@ class ProductCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final favourite = context.watch<FavoritesModel>().isFavourite(product);
     return Padding(
       padding: EdgeInsets.only(left: getProportionateScreenWidth(20)),
       child: SizedBox(
@@ -38,25 +40,7 @@ class ProductCard extends StatelessWidget {
                       borderRadius: BorderRadius.circular(15),
                     ),
                     child: Center(
-                        child: FutureBuilder(
-                      future: getImage(context, product.images![0]),
-                      builder: (context, snapshot) {
-                        if (snapshot.connectionState == ConnectionState.done) {
-                          return (snapshot.data as Image);
-                        }
-                        if (snapshot.connectionState ==
-                            ConnectionState.waiting) {
-                          return Container(
-                            width: MediaQuery.of(context).size.width / 1.2,
-                            height: MediaQuery.of(context).size.width / 1.2,
-                            child: CircularProgressIndicator(
-                              color: kPrimaryColor.withOpacity(0.5),
-                            ),
-                          );
-                        }
-                        return Container();
-                      },
-                    ))),
+                        child: ProductImage((product.images?.isEmpty ?? true) ? null : product.images!.first))),
               ),
               const SizedBox(height: 10),
               Container(
@@ -80,24 +64,24 @@ class ProductCard extends StatelessWidget {
                   ),
                   InkWell(
                     borderRadius: BorderRadius.circular(50),
-                    onTap: () {},
+                    onTap: () => context.read<FavoritesModel>().toggle(product),
                     child: Container(
-                      padding: EdgeInsets.all(getProportionateScreenWidth(8)),
                       height: getProportionateScreenWidth(28),
                       width: getProportionateScreenWidth(28),
                       decoration: BoxDecoration(
-                        color: product.isFavourite != null &&
-                                product.isFavourite == true
+                        color: favourite
                             ? kPrimaryColor.withOpacity(0.15)
                             : kSecondaryColor.withOpacity(0.1),
                         shape: BoxShape.circle,
                       ),
-                      child: SvgPicture.asset(
-                        "assets/icons/Heart Icon_2.svg",
-                        color: product.isFavourite != null &&
-                                product.isFavourite == true
-                            ? Color(0xFFFF4848)
-                            : Color(0xFFDBDEE4),
+                      child: Icon(
+                        favourite
+                            ? Icons.favorite_rounded
+                            : Icons.favorite_border_rounded,
+                        size: getProportionateScreenWidth(16),
+                        color: favourite
+                            ? const Color(0xFFFF4848)
+                            : const Color(0xFF8B8E99),
                       ),
                     ),
                   ),
