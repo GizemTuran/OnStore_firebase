@@ -20,7 +20,6 @@ class _SignFormState extends State<SignForm> {
   String? email;
   String? password;
   String? _email;
-  String? _password;
   bool remember = false;
   final List<String> errors = [];
   var pwd = TextEditingController();
@@ -49,11 +48,12 @@ class _SignFormState extends State<SignForm> {
     var sharedPreferences = await SharedPreferences.getInstance();
 
     this._email = sharedPreferences.getString("email") ?? "";
-    this._password = sharedPreferences.getString("password") ?? "";
+    // Eski sürümlerde düz metin saklanan şifreyi temizle.
+    await sharedPreferences.remove("password");
+    if (!mounted) return;
     setState(() {
       eml.text = _email!;
-      pwd.text = _password!;
-      _email != "" && _password != "" ? remember = true : remember = false;
+      remember = _email != "";
     });
   }
 
@@ -101,15 +101,15 @@ class _SignFormState extends State<SignForm> {
                     .read<AuthenticationProvider>()
                     .signIn(email: eml.text.trim(), password: pwd.text.trim());
                 final perfs = await SharedPreferences.getInstance();
+                if (!mounted) return;
 
                 if (response == "Success" || response == "Signed in!") {
                   if (remember) {
                     await perfs.setString("email", eml.text.trim());
-                    await perfs.setString("password", pwd.text.trim());
                   } else {
                     await perfs.remove('email');
-                    await perfs.remove('password');
                   }
+                  if (!mounted) return;
                   Navigator.popAndPushNamed(
                       context, LoginSuccessScreen.routeName);
                 } else {
@@ -130,11 +130,12 @@ class _SignFormState extends State<SignForm> {
     return TextFormField(
       controller: pwd,
       obscureText: true,
-      onSaved: (newValue) => password = _password,
+      onSaved: (newValue) => password = newValue,
       onChanged: (value) {
         if (value.isNotEmpty) {
           removeError(error: kPassNullError);
-        } else if (value.length >= 8) {
+        }
+        if (value.length >= 8) {
           removeError(error: kShortPassError);
         }
         return null;
@@ -164,7 +165,7 @@ class _SignFormState extends State<SignForm> {
     return TextFormField(
       controller: eml,
       keyboardType: TextInputType.emailAddress,
-      onSaved: (newValue) => email = _email,
+      onSaved: (newValue) => email = newValue,
       onChanged: (value) {
         if (value.isNotEmpty) {
           removeError(error: kEmailNullError);

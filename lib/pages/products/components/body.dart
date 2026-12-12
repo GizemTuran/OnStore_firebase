@@ -53,7 +53,7 @@ class _BodyState extends State<Body> {
                     catsProvider.category == ""
                         ? "Categories"
                         : catsProvider.category.capitalize(),
-                    style: Theme.of(context).textTheme.headline5),
+                    style: Theme.of(context).textTheme.headlineSmall),
               ],
             ),
           ),

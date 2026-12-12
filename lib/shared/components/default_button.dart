@@ -19,7 +19,7 @@ class DefaultButton extends StatelessWidget {
       child: TextButton(
           onPressed: press as void Function()?,
           style: TextButton.styleFrom(
-              primary: Colors.white,
+              foregroundColor: Colors.white,
               backgroundColor: kPrimaryColor,
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(20),

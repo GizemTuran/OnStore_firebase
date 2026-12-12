@@ -14,7 +14,7 @@ class AuthenticationProvider {
           email: email, password: password);
       return "Signed up!";
     } on FirebaseAuthException catch (e) {
-      return e.message!;
+      return e.message ?? e.code;
     }
   }
 
@@ -26,7 +26,7 @@ class AuthenticationProvider {
           email: email, password: password);
       return "Success";
     } on FirebaseAuthException catch (e) {
-      return e.message!;
+      return e.message ?? e.code;
     }
   }
 
