@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:onstore/size_config.dart';
 
 class FormError extends StatelessWidget {
@@ -21,10 +20,10 @@ class FormError extends StatelessWidget {
   Row formErrorText({required String error}) {
     return Row(
       children: [
-        SvgPicture.asset(
-          "assets/icons/Error.svg",
-          height: getProportionateScreenWidth(14),
-          width: getProportionateScreenWidth(14),
+        Icon(
+          Icons.error_outline_rounded,
+          size: getProportionateScreenWidth(16),
+          color: const Color(0xFFE5484D),
         ),
         SizedBox(
           width: getProportionateScreenWidth(10),

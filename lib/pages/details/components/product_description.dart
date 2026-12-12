@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:onstore/constants.dart';
 import 'package:onstore/models/Product.dart';
 import 'package:onstore/size_config.dart';
+import 'package:onstore/models/Favorites.dart';
+import 'package:provider/provider.dart';
 
 class ProductDescription extends StatelessWidget {
   const ProductDescription({
@@ -16,6 +17,7 @@ class ProductDescription extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final favourite = context.watch<FavoritesModel>().isFavourite(product);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -45,22 +47,24 @@ class ProductDescription extends StatelessWidget {
             ),
             Align(
               alignment: Alignment.centerRight,
-              child: Container(
-                padding: EdgeInsets.all(getProportionateScreenWidth(15)),
-                width: getProportionateScreenWidth(64),
-                decoration: BoxDecoration(
-                    color: product.isFavourite != null &&
-                            product.isFavourite == true
-                        ? Color(0xFFFFE6E6)
-                        : Color(0xFFF5F6F6),
-                    borderRadius: BorderRadius.only(
-                        topLeft: Radius.circular(20),
-                        bottomLeft: Radius.circular(20))),
-                child: SvgPicture.asset("assets/icons/Heart Icon_2.svg",
-                    color: product.isFavourite != null &&
-                            product.isFavourite! == true
-                        ? Color(0xFFFF4848)
-                        : Color(0xFFDBDEE4)),
+              child: GestureDetector(
+                onTap: () => context.read<FavoritesModel>().toggle(product),
+                child: Container(
+                  padding: EdgeInsets.all(getProportionateScreenWidth(15)),
+                  width: getProportionateScreenWidth(64),
+                  decoration: BoxDecoration(
+                      color: favourite ? Color(0xFFFFE6E6) : Color(0xFFF5F6F6),
+                      borderRadius: BorderRadius.only(
+                          topLeft: Radius.circular(20),
+                          bottomLeft: Radius.circular(20))),
+                  child: Icon(
+                      favourite
+                          ? Icons.favorite_rounded
+                          : Icons.favorite_border_rounded,
+                      color: favourite
+                          ? const Color(0xFFFF4848)
+                          : const Color(0xFF8B8E99)),
+                ),
               ),
             ),
           ],
@@ -89,7 +93,7 @@ class ProductDescription extends StatelessWidget {
                   ),
                 ),
                 SizedBox(width: 5),
-                Icon(Icons.arrow_forward_ios, size: 12, color: kPrimaryColor)
+                Icon(Icons.chevron_right_rounded, size: 18, color: kPrimaryColor)
               ],
             ),
           ),

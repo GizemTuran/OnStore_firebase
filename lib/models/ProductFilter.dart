@@ -1,101 +1,69 @@
-import 'package:flutter/material.dart';
-import 'package:onstore/models/Product.dart';
+import 'package:flutter/foundation.dart';
 
+/// Ürün listesindeki kategori seçimi.
 class ProductFilterProvider extends ChangeNotifier {
-  List<Product> _products = [];
-
-  String category = "";
-  String scategory = "";
-  static List<String> _categories = ['fashion', 'electronics'];
-  static List<Map<String, dynamic>> _subCategories = [
-    {
-      "children": [
-        {
-          "child": "men",
-          "children": ["shirts", "pants", "shoes"]
-        },
-        {
-          "child": "women",
-          "children": ["shirts", "pants", "shoes", "bags", "skirts"]
-        },
-        {
-          "child": "unisex",
-          "children": ["accessories"]
-        }
-      ]
+  static const Map<String, dynamic> _tree = {
+    'fashion': {
+      'men': {'shirts': {}, 'pants': {}, 'shoes': {}},
+      'women': {
+        'shirts': {},
+        'pants': {},
+        'shoes': {},
+        'bags': {},
+        'skirts': {}
+      },
+      'unisex': {'accessories': {}},
     },
-    {
-      "children": ["consoles", "tvs", "phones", "misc"]
-    },
-  ];
+    'electronics': {'consoles': {}, 'tvs': {}, 'phones': {}, 'misc': {}},
+  };
 
-  List<String> filter = [];
-  List<String> cat1 = [];
-  List<dynamic> cat2 = [];
-  List<Product> get products => _products;
-  List<String> getCategories() {
-    if (category == "") {
-      filter.clear();
-      cat1.clear();
-      cat2.clear();
-      cat1.addAll(_categories);
-      cat2.addAll(_subCategories);
-      print(cat2);
+  List<String> _path = [];
+
+  /// Seçili kategori yolu, örn. `['fashion', 'men', 'shoes']`.
+  List<String> get filter => List.unmodifiable(_path);
+
+  Map _node(List<String> path) {
+    Map node = _tree;
+    for (final name in path) {
+      node = node[name] as Map;
     }
-    return cat1;
+    return node;
   }
 
-  List<String> getSubCategories(String cat) {
-    int idx = cat1.indexWhere((element) => element == cat);
-    List<String> scat = [];
+  bool get _atLeaf => _path.isNotEmpty && _node(_path).isEmpty;
 
-    if (idx > -1 &&
-        cat2.length > 0 &&
-        cat2.elementAt(idx) is Map &&
-        cat2.elementAt(idx)['children'] is List)
-      cat2.elementAt(idx)['children'].forEach((el) {
-        el is Map ? scat.add(el['child']) : scat.add(el);
-      });
-    else {
-      //print(cat2);
+  List<String> get _parent =>
+      _atLeaf ? _path.sublist(0, _path.length - 1) : _path;
+
+  /// Sekmelerde gösterilecek kategoriler. En alt düzeyde kardeşler kalır.
+  List<String> get options => _node(_parent).keys.cast<String>().toList();
+
+  String? get selected => _atLeaf ? _path.last : null;
+
+  String get title => _parent.isEmpty ? '' : _parent.last;
+
+  bool get isRoot => _path.isEmpty;
+
+  /// Ekran açılırken başlangıç yolunu ayarlar (bilinmeyen adlar yok sayılır).
+  /// `initState` içinden çağrıldığı için dinleyicilere haber vermez.
+  void open(List<String> path) {
+    _path = [];
+    for (final name in path) {
+      if (!_node(_path).containsKey(name)) break;
+      _path.add(name);
     }
-    return scat;
   }
 
-  void setCategory(String categorystr) {
-    filter.add(categorystr);
-    List<String> scats = [];
-    int idx1 = -1;
-    if (cat1.contains(categorystr)) {
-      category = categorystr;
-      idx1 = cat1.indexWhere((element) => element == categorystr);
-      if (idx1 > -1) {
-        scats = getSubCategories(categorystr);
-        List<dynamic> temp = [];
-        temp.addAll(cat2);
-        cat2.clear();
-        scats != []
-            ? temp.elementAt(idx1) is Map
-                ? cat2.addAll(temp.elementAt(idx1)['children'])
-                : cat2.addAll(temp)
-            : cat2.clear();
-      }
+  void select(String name) {
+    final parent = _parent;
+    if (!_node(parent).containsKey(name)) return;
+    _path = [...parent, name];
+    notifyListeners();
+  }
 
-      cat1.clear();
-      cat1.addAll(scats);
-    } else {
-      scats = getSubCategories(category);
-      idx1 = cat1.indexWhere((element) => element == category);
-      int idx2 = scats.indexWhere((element) => element == categorystr);
-      if (idx1 > -1 && idx2 > -1) {
-        cat1.clear();
-        cat1.addAll(scats);
-        List catt = [];
-        catt.addAll(cat2);
-
-        cat2 = cat2 is List ? cat2.elementAt(idx2)["children"] : [];
-      }
-    }
+  void back() {
+    if (isRoot) return;
+    _path = _path.sublist(0, _path.length - 1);
     notifyListeners();
   }
 }
