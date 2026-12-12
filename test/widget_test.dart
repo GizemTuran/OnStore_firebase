@@ -1,30 +1,46 @@
-// This is a basic Flutter widget test.
-//
-// To perform an interaction with a widget in your test, use the WidgetTester
-// utility that Flutter provides. For example, you can send tap and scroll
-// gestures. You can also use WidgetTester to find child widgets in the widget
-// tree, read text, and verify that the values of widget properties are correct.
-
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:onstore/constants.dart';
+import 'package:onstore/pages/sign_up/components/sign_up_form.dart';
+import 'package:onstore/size_config.dart';
 
-import 'package:onstore/main.dart';
+Future<void> pumpForm(WidgetTester tester) async {
+  await tester.pumpWidget(MaterialApp(
+    home: Builder(builder: (context) {
+      SizeConfig().init(context);
+      return Scaffold(body: SingleChildScrollView(child: SignUpForm()));
+    }),
+  ));
+}
+
+Future<void> submit(WidgetTester tester) async {
+  await tester.ensureVisible(find.text('Continue'));
+  await tester.tap(find.text('Continue'));
+  await tester.pump();
+}
 
 void main() {
-  testWidgets('Counter increments smoke test', (WidgetTester tester) async {
-    // Build our app and trigger a frame.
-    await tester.pumpWidget(MyApp());
+  testWidgets('sign up shows error when passwords do not match',
+      (WidgetTester tester) async {
+    await pumpForm(tester);
+    final fields = find.byType(TextFormField);
+    await tester.enterText(fields.at(0), 'user@example.com');
+    await tester.enterText(fields.at(1), 'password123');
+    await tester.enterText(fields.at(2), 'different123');
+    await submit(tester);
 
-    // Verify that our counter starts at 0.
-    expect(find.text('0'), findsOneWidget);
-    expect(find.text('1'), findsNothing);
+    expect(find.text(kMatchPassError), findsOneWidget);
+  });
 
-    // Tap the '+' icon and trigger a frame.
-    await tester.tap(find.byIcon(Icons.add));
-    await tester.pump();
+  testWidgets('sign up shows error when password is too short',
+      (WidgetTester tester) async {
+    await pumpForm(tester);
+    final fields = find.byType(TextFormField);
+    await tester.enterText(fields.at(0), 'user@example.com');
+    await tester.enterText(fields.at(1), 'short');
+    await tester.enterText(fields.at(2), 'short');
+    await submit(tester);
 
-    // Verify that our counter has incremented.
-    expect(find.text('0'), findsNothing);
-    expect(find.text('1'), findsOneWidget);
+    expect(find.text(kShortPassError), findsOneWidget);
   });
 }
